@@ -1,37 +1,157 @@
 package original;
 
-public class Mainproducto {
-    public static void main(String[] args) {
-    	
-    	//CREAMOS OBJETO 
+import java.io.BufferedReader;
+import java.io.InputStreamReader;
+import java.io.IOException;
 
-        Producto p1 = new Producto("Portátil", 750, 10);
-        
+public class MainTiendaInformatica {
 
-        // MOSTRAR INFORMACIÓN INICIAL
-        System.out.println("INFORMACIÓN INICIAL");
-        System.out.println(p1.mostrarInformación());
+    // Metodo para leer numeros enteros
+    public static int leerNumero(BufferedReader entrada)
+            throws IOException {
 
-        // VENDER PRODUCTOS
-        System.out.println("\n--- VENDER ---");
-        p1.vender(3);
+        int numero = -1;
+        boolean correcto = false;
 
-        // MOSTRAR INFORMACIÓN DESPUÉS DE VENDER
-        System.out.println(p1.mostrarInformación());
+        while (!correcto) {
 
-        // REPONER PRODUCTOS
-        System.out.println("\n--- REPONER ---");
-        p1.reponer(5);
+            try {
 
-        // MOSTRAR INFORMACIÓN FINAL
-        System.out.println(p1.mostrarInformación());
+                numero = Integer.parseInt(entrada.readLine());
+                correcto = true;
 
-        // PROBAR UNA VENTA CON MÁS STOCK DEL DISPONIBLE
-        System.out.println("\n--- PROBAMOS UNA VENTA CON MÁS STOCK DEL DISPONIBLE ---");
-        p1.vender(20);
+            } catch (NumberFormatException e) {
 
-        System.out.println("\nINFORMACIÓN FINAL");
-        System.out.println(p1.mostrarInformación());
+                System.out.println("Introduce un numero valido:");
+            }
+        }
+
+        return numero;
+    }
+
+    public static void main(String[] args) throws IOException {
+
+        BufferedReader entrada = new BufferedReader(
+                new InputStreamReader(System.in));
+
+        // Crear tienda con 3000 euros
+        TiendaInformatica tienda =
+                new TiendaInformatica(3000);
+
+        int opcion;
+        int producto;
+        int cantidad;
+        String codigo;
+
+        do {
+
+            System.out.println("\n================================");
+            System.out.println("       TIENDA DE INFORMATICA");
+            System.out.println("================================");
+            System.out.println("1. Ver catalogo de productos");
+            System.out.println("2. Anadir producto al carrito");
+            System.out.println("3. Eliminar producto del carrito");
+            System.out.println("4. Consultar carrito");
+            System.out.println("5. Finalizar compra");
+            System.out.println("6. Consultar dinero disponible");
+            System.out.println("7. Consultar ofertas y descuentos");
+            System.out.println("0. Salir");
+            System.out.println("================================");
+
+            System.out.print("Selecciona una opcion: ");
+
+            opcion = leerNumero(entrada);
+
+            switch (opcion) {
+
+                case 1:
+
+                    tienda.mostrarProductos();
+
+                    break;
+
+                case 2:
+
+                    tienda.mostrarProductos();
+
+                    System.out.print("\nNumero del producto: ");
+
+                    producto = leerNumero(entrada);
+
+                    System.out.print("Cantidad: ");
+
+                    cantidad = leerNumero(entrada);
+
+                    tienda.anadirCarrito(producto, cantidad);
+
+                    break;
+
+                case 3:
+
+                    tienda.mostrarCarrito();
+
+                    System.out.print("\nProducto que quieres eliminar: ");
+
+                    producto = leerNumero(entrada);
+
+                    System.out.print("Cantidad que quieres eliminar: ");
+
+                    cantidad = leerNumero(entrada);
+
+                    tienda.eliminarCarrito(producto, cantidad);
+
+                    break;
+
+                case 4:
+
+                    tienda.mostrarCarrito();
+
+                    break;
+
+                case 5:
+
+                    tienda.mostrarCarrito();
+
+                    System.out.println("\nIntroduce un cupon promocional.");
+                    System.out.println("Si no tienes ninguno, pulsa ENTER.");
+
+                    codigo = entrada.readLine();
+
+                    tienda.finalizarCompra(codigo);
+
+                    break;
+
+                case 6:
+
+                    tienda.consultarDinero();
+
+                    break;
+
+                case 7:
+
+                    tienda.mostrarOfertas();
+
+                    break;
+
+                case 0:
+
+                    System.out.println("\nGracias por visitar nuestra tienda.");
+
+                    System.out.println("Total gastado: "
+                            + tienda.getTotalGastado() + " euros");
+
+                    System.out.println("Dinero restante: "
+                            + tienda.getDineroDisponible() + " euros");
+
+                    break;
+
+                default:
+
+                    System.out.println("Opcion incorrecta.");
+
+                    break;
+            }
+
+        } while (opcion != 0);
     }
 }
-
