@@ -1,4 +1,4 @@
-# proyecto-equipo-01: [Producto]
+# proyecto-equipo-01: [TIENDA INFORMÁTICA]
 El proyecto consiste en el cálculo y muestra de información de stock de productos de una tienda de informática, conteniendo como atributos el nombre del producto, su precio y stock de la unidad y como métodos vender, reponer o mostrar información. Como condiciones, no se podrá vender más unidades de las disponibles, no se repondrá stock en negativo y su precio no puede ser negativo.
 
 ## Integrantes del equipo
