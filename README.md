@@ -11,8 +11,7 @@ El proyecto consiste en la gestión de una tienda de informática, permitiendo c
 * ### Código Original ###
 
      -Class:
-     ```js
-        
+```java
 package original;
 
 public class TiendaInformatica {
@@ -423,13 +422,13 @@ public class TiendaInformatica {
         return puntos;
     }
 }
-
+```
 
 ·
 -Main:
 ·
 
-```js
+```java
 
 package original;
 
@@ -596,7 +595,7 @@ public class MainTiendaInformatica {
 
     -Class:
     
-```js
+```java
 package refactorizado.rename;
 public class Producto {
    // ATRIBUTOS
@@ -672,7 +671,7 @@ public class Producto {
 ·
     -Main:
 ·
-```js
+```java
 package refactorizado.rename;
 public class ProductoMain {
    public static void main(String[] args) {
@@ -703,7 +702,7 @@ public class ProductoMain {
 * ### Método 2 de refactorización de código Java (crear constantes): ###
 
     -Class:
-```js
+```java
 package refactorizado.ExtractConstant;
 public class Producto {
    // CONSTANTES
@@ -784,7 +783,7 @@ public class Producto {
 ·
     -Main:
 ·
-```js
+```java
 package refactorizado.ExtractConstant;
 public class Mainproducto {
    // CONSTANTES
@@ -826,7 +825,7 @@ public class Mainproducto {
 * ### Método 3 de refactorización de código Java (dividir métodos): ###
 
     -Class:
-```js
+```java
 package refactorizado.ExtractMethod;
 public class Producto {
    // CONSTANTES
@@ -923,7 +922,7 @@ public class Producto {
 ·
     -Main:
 ·
-```js
+```java
 package refactorizado.ExtractMethod;
 public class Mainproducto {
    // CONSTANTES
